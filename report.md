@@ -50,16 +50,4 @@ RL 智能体在真实环境中的 reward 信号天然有噪声（传感器误差
 
 2. **部分噪声意外改善性能**：Random Flip 和 Sparse Dropout 在 Pendulum 上让 PPO 表现更好。可能机制：噪声充当了隐式 exploration bonus，帮助逃离局部最优。
 
-3. **Adversarial 噪声是降维打击**：所有算法在对抗性噪声下都严重退化。CartPole 上 PPO 直接从 457 崩到 -9。
-
-## 5. 实践意义
-
-- 部署 RL 系统时，**优先选择 off-policy 算法**（SAC）以抵御 reward noise
-- **不要假设干净环境下的最优算法在噪声下也是最优的**
-- 如果噪声无法避免（如真实用户反馈），在训练时注入一定噪声可能反而帮助探索
-
-## 6. 局限
-
-- 仅 20k 步训练，Pendulum 等复杂环境未充分收敛
-- 仅 2 seeds，统计显著性是欠缺的
-- 缺少 DQN on discrete 环境的完整对比
+3. **Adversarial 噪声是降维打击**：所有算法在对抗性噪声下都严重退化。CartPole 上 PPO 直接从 457 到 -9。
